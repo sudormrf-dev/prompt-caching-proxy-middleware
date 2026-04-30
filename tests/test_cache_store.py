@@ -18,9 +18,10 @@ def test_miss_returns_none() -> None:
 
 def test_expiry(monkeypatch: object) -> None:
     import time as t  # noqa: PLC0415
+    future = t.time() + 100
     s = CacheStore(ttl=1)
     s.put("k", {"v": 1})
-    monkeypatch.setattr(t, "time", lambda: t.time() + 10)  # type: ignore[attr-defined]
+    monkeypatch.setattr(t, "time", lambda: future)  # type: ignore[attr-defined]
     assert s.get("k") is None
 
 
