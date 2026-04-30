@@ -1,0 +1,8 @@
+# prompt-caching-proxy-middleware
+
+> Inject Anthropic cache_control breakpoints and memoize LLM responses with a TTL store.
+
+## Modules
+- [CacheControlInjector](src/proxy/cache_control.py): deep-copy + inject cache_control at SYSTEM/LAST_USER/ALL_TURNS
+- [CacheStore](src/proxy/cache_store.py): SHA-256 keyed TTL response cache
+- [CachingMiddleware](src/proxy/middleware.py): orchestrates injection + caching around any API callable
